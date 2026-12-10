@@ -50,6 +50,33 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Scrolling layout
 hl.bind(MainMod .. " + A", hl.dsp.layout("move -col"))
 hl.bind(MainMod .. " + D", hl.dsp.layout("move +col"))
+
+-- Workspace visiting
+local function visit_ws_clamped(delta)
+  local ws = hl.get_active_workspace()
+  if not ws then return end
+
+  local wish_space = math.max(0, math.min(10, ws.id + delta))
+  hl.dispatch(hl.dsp.focus({ workspace = wish_space }))
+end
+
+hl.bind(MainMod .. " + W", function() visit_ws_clamped(-1) end)
+hl.bind(MainMod .. " + S", function() visit_ws_clamped(1) end)
+
+-- Window moving
+local function moveto_ws_clamped(delta)
+  local ws = hl.get_active_workspace()
+  if not ws then return end
+
+  local wish_space = math.max(0, math.min(10, ws.id + delta))
+
+  hl.dispatch(hl.dsp.window.move({ workspace = wish_space }))
+end
+hl.bind(MainMod .. " + SHIFT + W", function() moveto_ws_clamped(-1) end)
+hl.bind(MainMod .. " + SHIFT + S", function() moveto_ws_clamped(1) end)
+
+
+
 --    Shift windows
 hl.bind(MainMod .. " + SHIFT + A", hl.dsp.layout("swapcol l"))
 hl.bind(MainMod .. " + SHIFT + D", hl.dsp.layout("swapcol r"))

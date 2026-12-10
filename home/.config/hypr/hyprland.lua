@@ -49,4 +49,8 @@ hl.config({
   animations = {
     enabled = true,
   },
+
+  render = {
+    direct_scanout = 1
+  }
 })
